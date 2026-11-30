@@ -22,3 +22,30 @@ class Warrior extends Character {
         return '⚔️ Воин $name (брони: $armor)';
 }
 }
+
+
+class Mage extends Character {
+    int mana;
+    final int maxMana;
+
+
+    Mage({required String name})
+        : mana = 60,
+        maxMana = 60,
+        super(name: name, hp: 70);
+
+
+    @override
+    int attack() {
+        if (mana >= 20) {
+            mana -= 20;
+            return 25 + Random().nextInt(16); // 25-40 урона - мощная магия
+  }     else {
+        return 5 + Random().nextInt(6); // 5-10 урона - слабый удар посохом
+  }
+}
+    @override
+    String toString() {
+        return '🔮 Маг $name (мана: $mana/$maxMana)';
+}
+}
