@@ -14,5 +14,26 @@ void printClasses() {
 
 
 Character selectCharacter(String prompt) {
+    stdout.write('$prompt - введите имя персонажа: ');
+    String? name = stdin.readLineSync();
+
+    name = (name == null || name.trim().isEmpty)
+        ? 'Герой'
+        : name.trim();
+    printClasses();
+
+    while (true) {
+        stdout.write('Выберите класс (1/2/3): ');
+        String? choice = stdin.readLineSync();
+        switch (choice?.trim()) {
+            case '1': return Warrior(name: name);
+            case '2': return Mage(name: name);
+            case '3': return Archer(name: name);
+            default: print('Неверный выбор. Введите 1, 2 или 3.');
+  }
+}
 
 }
+
+
+
