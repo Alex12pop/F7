@@ -1,76 +1,75 @@
 import 'dart:math';
 import 'character.dart';
 
-
 class Warrior extends Character {
-    final int armor;
+  final int armor;
 
-    Warrior({required String name})
-        : armor = 5,
+  Warrior({required String name})
+      : armor = 5,
         super(name: name, hp: 120);
-    @override
-    int attack() {
-        return 15 + Random().nextInt(11); 
-    }
-    @override
-    void takeDamage(int damage) {
-        int reduced = (damage - armor).clamp(0, damage);
-        super.takeDamage(reduced);
-}
-    @override
-    String toString() {
-        return '⚔️ Воин $name (брони: $armor)';
-}
-}
 
+  @override
+  int attack() {
+    return 15 + Random().nextInt(11); // 15-25 урона
+  }
+
+  @override
+  void takeDamage(int damage) {
+    int reduced = (damage - armor).clamp(0, damage);
+    super.takeDamage(reduced);
+  }
+
+  @override
+  String toString() {
+    return '⚔️ Воин $name (брони: $armor)';
+  }
+}
 
 class Mage extends Character {
-    int mana;
-    final int maxMana;
+  int mana;
+  final int maxMana;
 
-
-    Mage({required String name})
-        : mana = 60,
+  Mage({required String name})
+      : mana = 60,
         maxMana = 60,
         super(name: name, hp: 70);
 
+  @override
+  int attack() {
+    if (mana >= 20) {
+      mana -= 20;
+      return 25 + Random().nextInt(16); // 25-40 урона - мощная магия
+    } else {
+      return 5 + Random().nextInt(6); // 5-10 урона - слабый удар посохом
+    }
+  }
 
-    @override
-    int attack() {
-        if (mana >= 20) {
-            mana -= 20;
-            return 25 + Random().nextInt(16); // 25-40 урона - мощная магия
-  }     else {
-        return 5 + Random().nextInt(6); // 5-10 урона - слабый удар посохом
+  @override
+  String toString() {
+    return '🔮 Маг $name (мана: $mana/$maxMana)';
   }
 }
-    @override
-    String toString() {
-        return '🔮 Маг $name (мана: $mana/$maxMana)';
-}
-}
-
 
 class Archer extends Character {
-    final double critChance;
+  final double critChance;
 
-    Archer({required String name})
-        : critChance = 0.3,
+  Archer({required String name})
+      : critChance = 0.3,
         super(name: name, hp: 90);
 
-    @override
-    int attack() {
-        bool isCrit = Random().nextDouble() < critChance;
-        int base = 10 + Random().nextInt(11); // 10-20 базового урона
-        if (isCrit) {
-            print('  💥 Критический удар!');
-            return (base * 2.5).round(); // крит = x2.5
+  @override
+  int attack() {
+    bool isCrit = Random().nextDouble() < critChance;
+    int base = 10 + Random().nextInt(11); // 10-20 базового урона
+    if (isCrit) {
+      print('  💥 Критический удар!');
+      return (base * 2.5).round(); // крит = x2.5
+    }
+    return base;
   }
-  return base;
-}
-    @override
-    String toString() {
-        return '🏹 Лучник $name (шанс крита: ${(critChance * 100).round()}%)';
-}
 
+  @override
+  String toString() {
+    return '🏹 Лучник $name (шанс крита: ${(critChance * 100).round()}%)';
+  }
 }
