@@ -49,3 +49,28 @@ class Mage extends Character {
         return '🔮 Маг $name (мана: $mana/$maxMana)';
 }
 }
+
+
+class Archer extends Character {
+    final double critChance;
+
+    Archer({required String name})
+        : critChance = 0.3,
+        super(name: name, hp: 90);
+
+    @override
+    int attack() {
+        bool isCrit = Random().nextDouble() < critChance;
+        int base = 10 + Random().nextInt(11); // 10-20 базового урона
+        if (isCrit) {
+            print('  💥 Критический удар!');
+            return (base * 2.5).round(); // крит = x2.5
+  }
+  return base;
+}
+    @override
+    String toString() {
+        return '🏹 Лучник $name (шанс крита: ${(critChance * 100).round()}%)';
+}
+
+}
